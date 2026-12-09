@@ -9,7 +9,7 @@
 public class FirstLetters {
 
     public static void main(String[] args) {
-        String phrase = "Idol Long Oolong Vertical Europe University Toyota";
+        String phrase = "Idol Long Oolong Vertical Europe University Toyota ";
         // Should print ILOVEUT once firstLetters is implemented.
         System.out.println("First letters of \"" + phrase + "\": " + firstLetters(phrase));
     }
@@ -26,6 +26,16 @@ public class FirstLetters {
      */
     public static String firstLetters(String words) {
         // TODO: complete
-        return "";
+        StringBuilder firsts = new StringBuilder(String.valueOf(words.charAt(0)));
+        for (int i=0; i<words.length(); i++){
+            char c = words.charAt(i);
+            if (c == ' '){
+                if (i < words.length() - 1){
+                    firsts.append(words.charAt(i + 1));
+                }
+            }
+        }
+
+        return firsts.toString();
     }
 }

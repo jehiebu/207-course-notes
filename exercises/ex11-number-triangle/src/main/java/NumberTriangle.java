@@ -2,6 +2,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 
 /**
  * Exercise (Chapter: APIs, JSON, and Files) — reading data from a file into objects.
@@ -109,7 +110,15 @@ public class NumberTriangle {
     //       value of wherever you ended up. An empty path means "stay here".
     //       Hint: String#charAt(int) and String#length() are all you need for the
     //       iterative version; a recursive version can use String#substring(1).
-    return 0;
+    if (path.isEmpty()) {
+      return root;
+    }else{
+      if (path.charAt(0) == 'l'){
+        return left.retrieve(path.substring(1));
+      } else{
+        return right.retrieve(path.substring(1));
+      }
+    }
   }
 
   /**
@@ -172,19 +181,41 @@ public class NumberTriangle {
     //       NumberTriangle objects that you built on the previous iteration).
 
     // We need to return the top of the NumberTriangle, so here is a variable for it.
-    NumberTriangle top = null;
 
     String line = br.readLine();
-    while (line != null) {
+    NumberTriangle top = new NumberTriangle(Integer.parseInt(line));
+    ArrayList<NumberTriangle> parentList = new ArrayList<>();
+    parentList.add(top);
+    line = br.readLine();
+
+      while (line != null) {
 
       // Remove this line when you are done; it is here so that the starter code
       // prints the contents of the file when you run it.
-      System.out.println(line);
 
       // TODO: process the line. Splitting it on spaces gives you the numbers in
       //       this row; make a NumberTriangle for each one, then wire this row up
       //       as the children of the previous row. Remember the aliasing: the
       //       right child of one node is the left child of the next node over.
+      int index = 0;
+      String[] nums = line.split(" ");
+      ArrayList<NumberTriangle> childList = new ArrayList<>();
+      NumberTriangle leftChild = new NumberTriangle(Integer.parseInt(nums[index]));
+      parentList.get(0).left = leftChild;
+      childList.add(leftChild);
+
+      while (index < nums.length - 2){
+        index += 1;
+        NumberTriangle new_child = new NumberTriangle(Integer.parseInt(nums[index]));
+        parentList.get(index-1).right = new_child;
+        parentList.get(index).left = new_child;
+        childList.add(new_child);
+      }
+      index += 1;
+      NumberTriangle rightChild = new NumberTriangle(Integer.parseInt(nums[index]));
+      parentList.get(index-1).right = rightChild;
+      childList.add(rightChild);
+      parentList = childList;
 
       // read the next line
       line = br.readLine();
